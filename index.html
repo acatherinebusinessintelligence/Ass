@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistencia por Geolocalización</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Sistema listo para GitHub Pages</p>
+        <h1>Asistencia automatizada con validación por geolocalización</h1>
+        <p class="lead">
+          Registra estudiantes validando ubicación, ventana horaria y código de clase.
+          Funciona en frontend puro y puede enviar los registros a un webhook de n8n o Google Apps Script.
+        </p>
+      </div>
+      <button id="toggleAdminBtn" class="secondary">Configuración docente</button>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Registro de estudiante</h2>
+        <form id="attendanceForm" class="form">
+          <label>
+            Nombre completo
+            <input type="text" id="studentName" required placeholder="Ej. Alejandra Montaña" />
+          </label>
+
+          <label>
+            Correo institucional
+            <input type="email" id="studentEmail" required placeholder="nombre@universidad.edu.co" />
+          </label>
+
+          <label>
+            Código o documento
+            <input type="text" id="studentId" required placeholder="Ej. 10203040" />
+          </label>
+
+          <label>
+            Curso / asignatura
+            <input type="text" id="courseName" readonly />
+          </label>
+
+          <label>
+            Código de asistencia
+            <input type="text" id="accessCode" required placeholder="Código mostrado por el docente" />
+          </label>
+
+          <div class="info-box" id="sessionInfo"></div>
+
+          <button type="button" id="locateBtn">1. Validar ubicación</button>
+          <div id="locationResult" class="status muted">Aún no se ha validado ubicación.</div>
+
+          <button type="submit" id="submitBtn" disabled>2. Registrar asistencia</button>
+        </form>
+      </section>
+
+      <aside class="card admin hidden" id="adminPanel">
+        <h2>Configuración docente</h2>
+        <p class="muted">
+          Esta configuración se guarda en el navegador. Para un entorno real multiusuario,
+          conecta el formulario a un webhook de n8n o Google Apps Script.
+        </p>
+
+        <form id="configForm" class="form compact">
+          <label>
+            Nombre del curso
+            <input type="text" id="cfgCourseName" placeholder="Infraestructura IA" />
+          </label>
+
+          <label>
+            Latitud del aula
+            <input type="number" step="any" id="cfgLat" placeholder="4.60971" />
+          </label>
+
+          <label>
+            Longitud del aula
+            <input type="number" step="any" id="cfgLng" placeholder="-74.08175" />
+          </label>
+
+          <label>
+            Radio permitido (metros)
+            <input type="number" id="cfgRadius" placeholder="50" />
+          </label>
+
+          <label>
+            Hora inicio
+            <input type="time" id="cfgStartTime" />
+          </label>
+
+          <label>
+            Hora cierre
+            <input type="time" id="cfgEndTime" />
+          </label>
+
+          <label>
+            Código de asistencia activo
+            <input type="text" id="cfgCode" placeholder="Ej. IA2026" />
+          </label>
+
+          <label>
+            URL webhook opcional
+            <input type="url" id="cfgWebhook" placeholder="https://tu-n8n/webhook/asistencia" />
+          </label>
+
+          <div class="row">
+            <button type="button" id="useCurrentLocationBtn" class="secondary">Usar mi ubicación actual</button>
+            <button type="submit">Guardar configuración</button>
+          </div>
+        </form>
+      </aside>
+    </main>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Registros guardados en este navegador</h2>
+          <p class="muted">Puedes exportarlos a CSV o JSON antes de subirlos a otro sistema.</p>
+        </div>
+        <div class="row">
+          <button id="exportCsvBtn" class="secondary">Exportar CSV</button>
+          <button id="exportJsonBtn" class="secondary">Exportar JSON</button>
+          <button id="clearBtn" class="danger">Borrar registros</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>ID</th>
+              <th>Curso</th>
+              <th>Distancia</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
